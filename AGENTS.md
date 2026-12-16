@@ -1,0 +1,53 @@
+# Instrucciones para agentes
+
+Este archivo vale para cualquier agente de código.
+
+## El proyecto
+
+<!-- El agente completa esta sección a medida que se conocen los datos. Revisala. -->
+- Qué es (detalle en `docs/producto.md`):
+- Stack:
+- Instalar:
+- Ejecutar:
+- Probar:
+
+## Cómo trabajamos
+
+Usamos el formato de ODD. Cada persona puede llevar un desarrollo de punta a punta; no hace falta la aprobación de otra.
+
+1. Si el pedido es una pregunta, una revisión o una propuesta, no modifiques el código. Lo que se confirme sobre el producto sí se documenta (ver la sección siguiente).
+2. Antes de cambiar, explorá el código y leé `docs/sistema/` y `docs/decisiones/` de lo que vas a tocar.
+3. Preguntá solo las decisiones que no puedas resolver con seguridad.
+4. Clasificá el tamaño:
+   - **Chico:** se puede retomar solo con el pedido y `git diff`. No necesita documento de cambio.
+   - **Grande:** cualquier otro. Antes de escribir código, creá `odd/tasks/<nombre>.md` con la skill `documentar-cambio` y avisá en una línea cuántas tareas tiene.
+5. Implementá tarea por tarea. Cuando haya una prueba posible, escribila primero y mirá que falle.
+6. Al cerrar, si cambió el comportamiento, actualizá `docs/sistema/<módulo>.md`, también en cambios chicos. Informá qué se verificó, qué falló y qué quedó pendiente.
+
+## Producto y decisiones: documentalos solo
+
+Hacelo a medida que conversás, sin esperar que te lo pidan. La persona no necesita conocer los archivos ni las skills.
+
+- Cuando se confirme algo sobre el problema, los usuarios, el alcance o la arquitectura, actualizá `docs/producto.md`.
+- Si ese documento está incompleto, preguntá lo que falte a medida que haga falta, no todo junto. En un proyecto en curso, completalo también con lo que muestre el código.
+- Cuando se tome una decisión duradera, registrala con la skill `registrar-decision`.
+- Cuando se conozcan el stack y los comandos, completá la sección "El proyecto" de este archivo.
+- Escribí solo lo confirmado. Lo que todavía se discute no va como decidido, y lo que deduzcas del código va marcado como supuesto.
+- Avisá en una línea qué actualizaste.
+
+## Dónde va cada cosa
+
+| Archivo | Qué guarda | Cuándo se actualiza |
+|---|---|---|
+| `docs/producto.md` | Qué es el producto, para quién, alcance y arquitectura | Al empezar y cuando cambia algo de eso |
+| `odd/tasks/<nombre>.md` | Un cambio: specs, tareas y bitácora | Mientras se desarrolla |
+| `docs/sistema/<módulo>.md` | Cómo se comporta hoy | Al cerrar, también en cambios chicos |
+| `docs/decisiones/` | Decisiones que duran más que un cambio | Skill `registrar-decision` |
+
+## Reglas
+
+- Documentación en español, aunque la herramienta use inglés por defecto. Los títulos `## Specs`, `## Tasks` y `## Log` quedan en inglés.
+- Un documento por cambio grande. No sobrescribas el de otro cambio.
+- No escribas claves, contraseñas ni datos personales. Si el pedido los trae, poné `[oculto]`.
+- Marcá una tarea como hecha solo con una prueba observada.
+- El documento de cambio y los de `docs/` se suben a Git junto con el código.
