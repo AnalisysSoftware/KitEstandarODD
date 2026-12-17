@@ -10,7 +10,7 @@ Si tu herramienta ya sigue ODD (Gentle-AI o Gentle Shell), usá su documento y a
 ## Crear
 Creá `odd/tasks/<nombre-en-kebab-case>.md` a partir de `odd/PLANTILLA.md`, con este orden:
 
-1. Encabezado de 1 o 2 líneas: objetivo y cómo se prueba.
+1. Encabezado de 1 o 2 líneas: objetivo, rama (el mismo nombre que el documento) y cómo se prueba.
 2. `## Specs`: requisitos `S1`, `S2`... con criterio de aceptación y cómo se comprueba. Copiá textual los mensajes, comandos y ejemplos que dio la persona. No agregues requisitos; lo que supongas, marcalo como supuesto.
 3. `## Tasks`: una línea por tarea `T1`, `T2`..., con su `S#`, quién la hace, estado y evidencia o commit.
 4. `## Log`: `L1` es el pedido original textual. Después, correcciones con fecha, motivos y resultados.

@@ -13,7 +13,7 @@ Este archivo vale para cualquier agente de código.
 
 ## Cómo trabajamos
 
-Usamos el formato de ODD. Cada persona puede llevar un desarrollo de punta a punta; no hace falta la aprobación de otra.
+Usamos el formato de ODD. Cada persona puede llevar un cambio de punta a punta; no hace falta la aprobación de otra.
 
 1. Si el pedido es una pregunta, una revisión o una propuesta, no modifiques el código. Lo que se confirme sobre el producto sí se documenta (ver la sección siguiente).
 2. Antes de cambiar, explorá el código y leé `docs/sistema/` y `docs/decisiones/` de lo que vas a tocar.
@@ -24,13 +24,29 @@ Usamos el formato de ODD. Cada persona puede llevar un desarrollo de punta a pun
    - **Si dudás**, es grande.
 5. **Antes de la primera edición de código, declaralo en una línea**, aunque nadie lo pida:
    - `Tamaño: chico.`
-   - `Tamaño: grande. Documento: odd/tasks/<nombre>.md, <n> tareas.`
+   - `Tamaño: grande. Documento: odd/tasks/<nombre>.md, <n> tareas. Rama: <nombre>.`
+
+   En un cambio grande, creá la rama `<nombre>` desde `main` actualizada (el mismo nombre que el documento) y trabajá en ella. Si el trabajo ya estaba en otra rama, seguí en esa y anotala en el documento.
 6. Implementá tarea por tarea. Cuando haya una prueba posible, escribila primero y mirá que falle.
 7. Antes de decir que terminaste, comprobá y respondé esta lista:
    - Si es grande: ¿todas las tareas del documento tienen estado y las hechas tienen evidencia?
    - ¿Cambió el comportamiento? Entonces actualizá `docs/sistema/<módulo>.md`, también en cambios chicos.
    - ¿Hubo una decisión duradera? Entonces registrala con `registrar-decision`.
    - ¿Qué se verificó, qué falló y qué quedó pendiente?
+
+## Ramas y merge
+
+Supuestos: la rama principal es `main`, el repositorio está en GitHub con acceso para abrir y mergear PRs, y trabajan dos o más personas. Si alguno no se cumple, avisá antes de seguir.
+
+- **Cambio chico:** va directo a `main`, después de correr las pruebas, si las hay.
+- **Cambio grande:** va en su propia rama, que debe durar días, no semanas.
+- **No hagas push, PR ni merge si la persona no lo pide.** Cuando lo pida para un cambio grande:
+  1. Traé `main` a la rama.
+  2. Resolvé los conflictos conservando los cambios de los dos lados. Si no se puede, no elijas: explicá la diferencia y preguntá. Si es una regla de negocio, la deciden las personas y se registra con `registrar-decision`.
+  3. Corré las pruebas, si las hay, y repasá la lista de cierre.
+  4. Verificá que `docs/sistema/` describa el comportamiento combinado, no solo el de este cambio.
+  5. Abrí el PR con el enlace al documento del cambio y mergealo. No requiere aprobación: es para dejar registro.
+- `main` siempre tiene que funcionar.
 
 ## Producto y decisiones: documentalos solo
 
@@ -55,7 +71,6 @@ Hacelo a medida que conversás, sin esperar que te lo pidan. La persona no neces
 ## Reglas
 
 - Si tu herramienta no carga skills, leé y seguí `.agents/skills/<nombre>/SKILL.md` cuando se mencione una.
-
 - Documentación en español, aunque la herramienta use inglés por defecto. Los títulos `## Specs`, `## Tasks` y `## Log` quedan en inglés.
 - Un documento por cambio grande. No sobrescribas el de otro cambio.
 - No escribas claves, contraseñas ni datos personales. Si el pedido los trae, poné `[oculto]`.

@@ -19,11 +19,29 @@ Antes de dar por terminado, revisar vos:
 ## Frases útiles
 - "Mostrame las specs antes de implementar."
 - "Continuá el cambio <nombre>."
-- "Cerrá el cambio."
+- "Cerrá el cambio." (verifica y documenta)
+- "Integrá el cambio." (trae `main`, resuelve conflictos y mergea con un PR)
 
-## Para no pisarse
+## Ramas y merge
+Siempre trabajan dos o más personas en cada repositorio. La rama principal es `main` y GitHub está conectado al agente.
+
+**Cambio chico:** directo a `main`, después de correr las pruebas, si las hay.
+
+**Cambio grande:**
+1. Al declararlo grande, el agente crea la rama con el nombre del documento (`odd/tasks/login-google.md` → `login-google`).
+2. Ramas cortas: días, no semanas.
+3. Para cerrar, pedirle al agente "integrá el cambio". El agente:
+   1. Trae `main` a la rama.
+   2. Resuelve los conflictos conservando los dos lados. Si no puede, explica la diferencia y pregunta. Si es una regla de negocio, la deciden las personas involucradas y se registra la decisión.
+   3. Corre las pruebas, si las hay, y repasa la lista de cierre.
+   4. Verifica que `docs/sistema/` describa el comportamiento combinado.
+4. Abre el PR con el enlace al documento y lo mergea. No requiere aprobación: es para dejar registro.
+
+**Siempre:**
+- `main` tiene que funcionar.
+- El agente no hace push, PR ni merge si no se lo piden.
 - Antes de tocar un módulo que otro está modificando, avisarle.
-- Traer los últimos cambios antes de empezar y antes de subir los propios.
+- Traer los últimos cambios de `main` antes de empezar.
 
 ## Cambiar el estándar
 Proponerlo al equipo. Las skills están duplicadas en `.agents/skills/` y `.claude/skills/`: actualizar las dos.

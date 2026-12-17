@@ -1,5 +1,5 @@
 # Nombre del cambio
-Objetivo: ... | Pruebas: comando
+Objetivo: ... | Rama: ... | Pruebas: comando
 
 ## Specs
 - S1. Requisito. Se acepta cuando ... Se comprueba con ...

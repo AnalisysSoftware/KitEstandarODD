@@ -2,9 +2,18 @@
 
 Kit de desarrollo agéntico para equipos de trabajo bajo la metodología Organic Driven Development (ODD).
 
-Define una forma común de documentar, sin importar qué agente de código use cada persona, aunque lo cambie con el tiempo. Cada integrante puede desarrollar un producto de punta a punta de forma independiente.
+Define una forma común de documentar, sin importar qué agente de código use cada persona, aunque lo cambie con el tiempo. Cada integrante puede llevar un cambio de punta a punta sin esperar la aprobación de otro.
 
 > Este repositorio es la **fuente del estándar**. No se desarrolla dentro de él: su contenido se copia a cada proyecto.
+
+## Supuestos
+
+La metodología parte de estas condiciones en cada proyecto:
+
+- El repositorio está en GitHub y el agente de código tiene acceso para abrir y mergear PRs.
+- La rama principal se llama `main`.
+- En cada repositorio trabajan dos o más personas.
+- Cada persona usa un agente de código que lee `AGENTS.md` y carga skills.
 
 ## Qué contiene
 
@@ -26,6 +35,7 @@ Define una forma común de documentar, sin importar qué agente de código use c
 - **Cambio chico** (se puede retomar solo con el pedido y `git diff`): no lleva documento.
 - **Cambio grande:** antes de programar, el agente crea `odd/tasks/<nombre>.md` con specs, tareas y bitácora.
 - **Al cerrar:** se actualiza `docs/sistema/` si cambió el comportamiento, también en cambios chicos.
+- **Ramas:** los cambios chicos van directo a `main`; cada cambio grande va en su propia rama y se integra con un PR sin aprobación, solo para dejar registro.
 - **Producto y decisiones:** el agente los documenta solo, a medida que se confirman en la conversación.
 
 No hace falta instalar ninguna herramienta adicional ni esperar la aprobación de otra persona.
@@ -58,11 +68,11 @@ Después, seguir **A** o **B** según el caso.
 ### B. Desarrollo en curso
 
 1. Copiar el kit (sección "2. Copiar el kit al proyecto").
-2. Si el proyecto **ya tenía `AGENTS.md`**, no se reemplazó: agregarle las secciones "Cómo trabajamos", "Producto y decisiones", "Dónde va cada cosa" y "Reglas" del `AGENTS.md` del kit, y resolver las instrucciones que se contradigan.
+2. Si el proyecto **ya tenía `AGENTS.md`**, no se reemplazó: agregarle las secciones "Cómo trabajamos", "Ramas y merge", "Producto y decisiones", "Dónde va cada cosa" y "Reglas" del `AGENTS.md` del kit, y resolver las instrucciones que se contradigan.
 3. Si tiene `CLAUDE.md`, pasar su contenido a `AGENTS.md` y borrarlo. Si hay que conservarlo, su primera línea debe ser `@AGENTS.md`.
 4. Abrir el proyecto con el agente y pedirle que lo conozca, sin modificar código. Con eso completa por su cuenta la definición del producto, que conviene **revisar**.
-5. Si hay una funcionalidad a medio hacer, contarle qué se está haciendo y qué falta. El agente la documenta antes de continuar.
-6. Hacer commit de los cambios.
+5. Si hay una funcionalidad a medio hacer, contarle qué se está haciendo y qué falta. El agente la documenta antes de continuar y sigue en la rama donde ya estaba.
+6. Subir los cambios a `main`.
 
 **No documentar todo el sistema de una vez.** `docs/sistema/` crece a medida que se toca cada módulo.
 
@@ -72,7 +82,7 @@ Preguntarle al agente en el proyecto:
 
 > ¿Qué reglas tiene este proyecto y qué skills ves? No modifiques nada.
 
-Debe mencionar la diferencia entre cambios chicos y grandes, que declara el tamaño antes de programar, que documenta el producto y las decisiones mientras conversan, y las skills `documentar-cambio` y `registrar-decision`.
+Debe mencionar la diferencia entre cambios chicos y grandes, que declara el tamaño antes de programar, que los cambios grandes van en su propia rama, que documenta el producto y las decisiones mientras conversan, y las skills `documentar-cambio` y `registrar-decision`.
 
 ## Uso diario
 
