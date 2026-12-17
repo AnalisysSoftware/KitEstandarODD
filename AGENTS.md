@@ -19,10 +19,18 @@ Usamos el formato de ODD. Cada persona puede llevar un desarrollo de punta a pun
 2. Antes de cambiar, explorá el código y leé `docs/sistema/` y `docs/decisiones/` de lo que vas a tocar.
 3. Preguntá solo las decisiones que no puedas resolver con seguridad.
 4. Clasificá el tamaño:
-   - **Chico:** se puede retomar solo con el pedido y `git diff`. No necesita documento de cambio.
-   - **Grande:** cualquier otro. Antes de escribir código, creá `odd/tasks/<nombre>.md` con la skill `documentar-cambio` y avisá en una línea cuántas tareas tiene.
-5. Implementá tarea por tarea. Cuando haya una prueba posible, escribila primero y mirá que falle.
-6. Al cerrar, si cambió el comportamiento, actualizá `docs/sistema/<módulo>.md`, también en cambios chicos. Informá qué se verificó, qué falló y qué quedó pendiente.
+   - **Chico:** se puede retomar solo con el pedido y `git diff`. Por ejemplo: corregir un texto, un bug de una línea o un estilo. No necesita documento de cambio.
+   - **Grande:** cualquier otro. Por ejemplo: una pantalla o funcionalidad nueva, un cambio en la base de datos, una integración externa, o un bug que obliga a tocar varias partes. Antes de escribir código, creá `odd/tasks/<nombre>.md` con la skill `documentar-cambio`.
+   - **Si dudás**, es grande.
+5. **Antes de la primera edición de código, declaralo en una línea**, aunque nadie lo pida:
+   - `Tamaño: chico.`
+   - `Tamaño: grande. Documento: odd/tasks/<nombre>.md, <n> tareas.`
+6. Implementá tarea por tarea. Cuando haya una prueba posible, escribila primero y mirá que falle.
+7. Antes de decir que terminaste, comprobá y respondé esta lista:
+   - Si es grande: ¿todas las tareas del documento tienen estado y las hechas tienen evidencia?
+   - ¿Cambió el comportamiento? Entonces actualizá `docs/sistema/<módulo>.md`, también en cambios chicos.
+   - ¿Hubo una decisión duradera? Entonces registrala con `registrar-decision`.
+   - ¿Qué se verificó, qué falló y qué quedó pendiente?
 
 ## Producto y decisiones: documentalos solo
 
@@ -45,6 +53,8 @@ Hacelo a medida que conversás, sin esperar que te lo pidan. La persona no neces
 | `docs/decisiones/` | Decisiones que duran más que un cambio | Skill `registrar-decision` |
 
 ## Reglas
+
+- Si tu herramienta no carga skills, leé y seguí `.agents/skills/<nombre>/SKILL.md` cuando se mencione una.
 
 - Documentación en español, aunque la herramienta use inglés por defecto. Los títulos `## Specs`, `## Tasks` y `## Log` quedan en inglés.
 - Un documento por cambio grande. No sobrescribas el de otro cambio.

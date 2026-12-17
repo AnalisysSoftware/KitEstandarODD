@@ -72,7 +72,7 @@ Preguntarle al agente en el proyecto:
 
 > ¿Qué reglas tiene este proyecto y qué skills ves? No modifiques nada.
 
-Debe mencionar la diferencia entre cambios chicos y grandes, que documenta el producto y las decisiones mientras conversan, y las skills `documentar-cambio` y `registrar-decision`.
+Debe mencionar la diferencia entre cambios chicos y grandes, que declara el tamaño antes de programar, que documenta el producto y las decisiones mientras conversan, y las skills `documentar-cambio` y `registrar-decision`.
 
 ## Uso diario
 

@@ -1,6 +1,6 @@
 ---
 name: registrar-decision
-description: Registra una decisión técnica en docs/decisiones. Usar cuando se elige arquitectura, librería, modelo de datos, integración o convención que afecta a más de un cambio o es costosa de revertir.
+description: Registra una decisión técnica en docs/decisiones. Usala siempre, aunque la persona no la pida, cuando se confirma la elección de lenguaje, framework, librería, base de datos o modelo de datos, autenticación, hosting o despliegue, una integración externa, una arquitectura o una convención de código; también cuando se descarta o reemplaza una decisión anterior. No la uses para detalles que solo afectan a un cambio.
 ---
 
 # Registrar una decisión

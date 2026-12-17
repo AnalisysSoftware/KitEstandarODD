@@ -9,7 +9,7 @@ Clonar el repo y abrirlo. No hay que instalar nada para el estándar. Si la herr
 Contarle la idea al agente y conversar. El agente arma la definición del producto y registra las decisiones a medida que las confirmás. Revisá cada tanto lo que escribió.
 
 ## Funcionalidad nueva o mantenimiento
-Describir el pedido con normalidad. El agente sigue `AGENTS.md`: en cambios grandes crea el documento, implementa y actualiza `docs/sistema/`.
+Describir el pedido con normalidad. Antes de programar, el agente declara si el cambio es chico o grande. Si no estás de acuerdo, decíselo en ese momento. En los grandes crea el documento, implementa y actualiza `docs/sistema/`.
 
 Antes de dar por terminado, revisar vos:
 - ¿`## Specs` dice lo que pediste, sin agregados?

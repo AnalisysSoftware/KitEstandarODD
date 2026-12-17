@@ -1,6 +1,6 @@
 ---
 name: documentar-cambio
-description: Crea, actualiza, retoma o cierra el documento de un cambio en odd/tasks. Usar antes de escribir código en un desarrollo grande (funcionalidad, refactor o corrección que no se puede retomar solo con el pedido y git diff), al retomarlo y al terminarlo.
+description: Crea, actualiza, retoma o cierra el documento de un cambio en odd/tasks. Usala siempre, aunque la persona no la pida, antes de la primera edición de código de un cambio grande (pantalla o funcionalidad nueva, cambio en la base de datos, integración externa, refactor, o bug que toca varias partes; en la duda, es grande), cuando cambia un requisito, al retomar un cambio en otra conversación y al terminarlo.
 ---
 
 # Documentar un cambio
@@ -27,4 +27,4 @@ Leé el documento completo y compará con el código antes de seguir. No confíe
 1. Comprobá cada `S#` y anotá el resultado en el `Log`.
 2. Actualizá `docs/sistema/<módulo>.md` para que describa el comportamiento que quedó, sin historia del cambio. Si no existe, crealo con `docs/sistema/PLANTILLA.md`.
 3. Si hubo una decisión duradera, usá `registrar-decision`.
-4. Informá lo que falló o quedó pendiente.
+4. Respondé la lista de cierre de `AGENTS.md` e informá lo que falló o quedó pendiente.
