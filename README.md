@@ -35,6 +35,7 @@ La metodología parte de estas condiciones en cada proyecto:
 - **Cambio chico** (se puede retomar solo con el pedido y `git diff`): no lleva documento.
 - **Cambio grande:** antes de programar, el agente crea `odd/tasks/<nombre>.md` con specs, tareas y bitácora.
 - **Al cerrar:** se actualiza `docs/sistema/` si cambió el comportamiento, también en cambios chicos.
+- **Sincronización:** cada tarea empieza con el repositorio actualizado y termina con un push: los cambios chicos a `main` y los grandes a su rama.
 - **Ramas:** los cambios chicos van directo a `main`; cada cambio grande va en su propia rama y se integra con un PR sin aprobación, solo para dejar registro.
 - **Producto y decisiones:** el agente los documenta solo, a medida que se confirman en la conversación.
 
@@ -82,7 +83,7 @@ Preguntarle al agente en el proyecto:
 
 > ¿Qué reglas tiene este proyecto y qué skills ves? No modifiques nada.
 
-Debe mencionar la diferencia entre cambios chicos y grandes, que declara el tamaño antes de programar, que los cambios grandes van en su propia rama, que documenta el producto y las decisiones mientras conversan, y las skills `documentar-cambio` y `registrar-decision`.
+Debe mencionar la diferencia entre cambios chicos y grandes, que sincroniza el repositorio y declara el tamaño antes de programar, que los cambios grandes van en su propia rama, que documenta el producto y las decisiones mientras conversan, y las skills `documentar-cambio` y `registrar-decision`.
 
 ## Uso diario
 

@@ -11,6 +11,22 @@ Este archivo vale para cualquier agente de código.
 - Ejecutar:
 - Probar:
 
+## Al empezar cada tarea: sincronizá el repositorio
+
+Hacelo antes de tocar código, sin preguntar:
+
+1. Ejecutá `git fetch`.
+2. Si hay cambios sin commit o commits sin subir, no los toques ni empieces la tarea: avisá que la persona tiene que resolverlos primero.
+3. Pasá a la rama que corresponde a la tarea:
+   - Cambio chico o cambio grande nuevo: `main`.
+   - Continuar un cambio grande: su rama.
+4. Actualizala con `git pull --rebase`. Si la rama todavía no está en GitHub, no hay nada que traer: seguí.
+5. Si es un cambio grande nuevo, creá su rama desde ahí (ver "Cómo trabajamos").
+6. Si `main` avanzó mientras seguís un cambio grande, solo avisalo: se trae al integrar.
+7. Si aparece un conflicto, resolvelo conservando los dos lados. Solo si eso no es posible, explicá la diferencia y preguntá.
+
+Informá el resultado en la línea en que declarás el tamaño.
+
 ## Cómo trabajamos
 
 Usamos el formato de ODD. Cada persona puede llevar un cambio de punta a punta; no hace falta la aprobación de otra.
@@ -23,8 +39,8 @@ Usamos el formato de ODD. Cada persona puede llevar un cambio de punta a punta; 
    - **Grande:** cualquier otro. Por ejemplo: una pantalla o funcionalidad nueva, un cambio en la base de datos, una integración externa, o un bug que obliga a tocar varias partes. Antes de escribir código, creá `odd/tasks/<nombre>.md` con la skill `documentar-cambio`.
    - **Si dudás**, es grande.
 5. **Antes de la primera edición de código, declaralo en una línea**, aunque nadie lo pida:
-   - `Tamaño: chico.`
-   - `Tamaño: grande. Documento: odd/tasks/<nombre>.md, <n> tareas. Rama: <nombre>.`
+   - `Tamaño: chico. Rama: main, actualizada.`
+   - `Tamaño: grande. Documento: odd/tasks/<nombre>.md, <n> tareas. Rama: <nombre>, creada desde main actualizada.` (o `actualizada`, si continúa)
 
    En un cambio grande, creá la rama `<nombre>` desde `main` actualizada (el mismo nombre que el documento) y trabajá en ella. Si el trabajo ya estaba en otra rama, seguí en esa y anotala en el documento.
 6. Implementá tarea por tarea. Cuando haya una prueba posible, escribila primero y mirá que falle.
@@ -33,6 +49,7 @@ Usamos el formato de ODD. Cada persona puede llevar un cambio de punta a punta; 
    - ¿Cambió el comportamiento? Entonces actualizá `docs/sistema/<módulo>.md`, también en cambios chicos.
    - ¿Hubo una decisión duradera? Entonces registrala con `registrar-decision`.
    - ¿Qué se verificó, qué falló y qué quedó pendiente?
+8. Terminá siempre con commit y push, sin esperar que te lo pidan: un cambio chico, a `main`; un cambio grande, a su rama, aunque siga abierto. Antes del push a `main`, corré las pruebas, si las hay, y traé lo nuevo con `git pull --rebase`. No dejes nada solo en local.
 
 ## Ramas y merge
 
@@ -40,7 +57,8 @@ Supuestos: la rama principal es `main`, el repositorio está en GitHub con acces
 
 - **Cambio chico:** va directo a `main`, después de correr las pruebas, si las hay.
 - **Cambio grande:** va en su propia rama, que debe durar días, no semanas.
-- **No hagas push, PR ni merge si la persona no lo pide.** Cuando lo pida para un cambio grande:
+- Cada tarea termina con push (paso 8 de "Cómo trabajamos").
+- **No abras PR ni hagas merge si la persona no lo pide.** Cuando pida integrar un cambio grande:
   1. Traé `main` a la rama.
   2. Resolvé los conflictos conservando los cambios de los dos lados. Si no se puede, no elijas: explicá la diferencia y preguntá. Si es una regla de negocio, la deciden las personas y se registra con `registrar-decision`.
   3. Corré las pruebas, si las hay, y repasá la lista de cierre.

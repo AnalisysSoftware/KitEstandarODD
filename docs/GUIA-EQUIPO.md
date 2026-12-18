@@ -37,11 +37,14 @@ Siempre trabajan dos o más personas en cada repositorio. La rama principal es `
    4. Verifica que `docs/sistema/` describa el comportamiento combinado.
 4. Abre el PR con el enlace al documento y lo mergea. No requiere aprobación: es para dejar registro.
 
+**Al empezar cada tarea** el agente sincroniza solo: trae lo nuevo de GitHub y se ubica en la rama correcta. Si encuentra cambios locales sin subir, no empieza: cada uno los resuelve por su cuenta.
+
+**Al terminar cada tarea** el agente hace commit y push: un cambio chico, a `main`; un cambio grande, a su rama. Nada queda solo en la computadora.
+
 **Siempre:**
 - `main` tiene que funcionar.
-- El agente no hace push, PR ni merge si no se lo piden.
+- El agente no abre PR ni hace merge si no se lo piden.
 - Antes de tocar un módulo que otro está modificando, avisarle.
-- Traer los últimos cambios de `main` antes de empezar.
 
 ## Cambiar el estándar
 Proponerlo al equipo. Las skills están duplicadas en `.agents/skills/` y `.claude/skills/`: actualizar las dos.
